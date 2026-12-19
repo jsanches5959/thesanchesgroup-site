@@ -1,0 +1,25 @@
+{
+  "redirects": [
+    {
+      "source": "/trees",
+      "destination": "/tree-removal-leander-tx",
+      "permanent": false
+    },
+    {
+      "source": "/tree-service",
+      "destination": "/tree-removal-leander-tx",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.thesanchesgroup.com"
+        }
+      ],
+      "destination": "https://thesanchesgroup.com/:path*",
+      "permanent": true
+    }
+  ]
+}

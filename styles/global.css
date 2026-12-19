@@ -1,0 +1,350 @@
+/* ── Brand tokens ──
+   One light palette for the whole site. Same brand as before (logo olive,
+   gold, near-black), but the black now anchors the footer instead of filling
+   every page. Text colours are checked against --paper for WCAG AA:
+   --ink 17:1, --text 10:1, --muted 6:1, --olive-ink 7:1, --gold-ink 5:1.
+
+   The legacy names below (--bg, --accent, --accent-light, --border) are kept
+   because roughly thirty real-estate pages style themselves with them inline;
+   they now resolve to light-theme values instead of each page being edited. */
+:root{
+  --paper:#faf8f3;
+  --paper-2:#f3f0e7;
+  --card:#ffffff;
+  --ink:#16180f;
+  --text:#363a2f;
+  --muted:#5f6455;
+  --line:rgba(22,24,15,.10);
+  --line-2:rgba(22,24,15,.18);
+  --gold:#c8a84b;
+  --gold-2:#d6b75a;
+  --gold-ink:#7d6318;
+  --olive:#6b7854;
+  --olive-ink:#4f5a3c;
+  --night:#14160f;
+
+  --bg:var(--paper);
+  --border:rgba(107,120,84,.24);
+  --accent:#636f4f;
+  --accent-light:#4f5a3c;
+  --gold-pale:rgba(200,168,75,0.14);
+  --gold-border:rgba(200,168,75,0.45);
+}
+html,body{height:100%;}
+body{
+  margin:0;
+  color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background:
+    radial-gradient(900px 420px at 50% -10%, rgba(200,168,75,.10), transparent 60%),
+    radial-gradient(900px 600px at 100% 30%, rgba(107,120,84,.07), transparent 60%),
+    var(--paper);
+  background-attachment: fixed;
+}
+*{box-sizing:border-box;}
+a{color:inherit; text-decoration:none;}
+
+/* Thin brand strip across the top of every page */
+body::before{
+  content:"";
+  position: fixed;
+  top:0; left:0; right:0;
+  height: 3px;
+  z-index: 2000;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--olive), var(--gold), var(--olive));
+}
+
+.container{
+  max-width: 980px;
+  margin:0 auto;
+  padding: 28px 20px 40px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo{
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.brand h1,
+.brand .brand-name{
+  display:block;
+  margin:0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--ink);
+}
+.brand .sub{
+  margin:0;
+  font-size: 13px;
+  color:var(--muted);
+}
+.brand-group-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap: wrap;
+}
+.btn{
+  border:1px solid var(--line-2);
+  background: var(--card);
+  color: var(--ink);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  transition: all 0.2s ease;
+}
+.btn.accent{
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+}
+.btn:hover{
+  border-color: var(--olive);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(22,24,15,.08);
+}
+.btn.accent:hover{
+  background: var(--gold-2);
+  border-color: var(--gold-2);
+}
+
+.hero{
+  margin-top: 22px;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  overflow:hidden;
+  box-shadow: 0 18px 50px rgba(22,24,15,.06);
+}
+
+.heroTitle{
+  margin:0;
+  font-size: 34px;
+  letter-spacing:-.6px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.heroLead{
+  margin: 14px 0 0;
+  font-size: 17px;
+  color: var(--text);
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.heroMeta{
+  margin-top: 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap: 10px;
+  align-items:center;
+}
+.pill{
+  border:1px solid var(--border);
+  color: var(--olive-ink);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(107,120,84, 0.07);
+  font-weight: 600;
+}
+
+.grid{
+  margin-top: 24px;
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.main{
+  grid-column: span 8;
+  min-width: 0;
+}
+.side{
+  grid-column: span 4;
+  min-width: 0;
+}
+
+@media (max-width: 860px){
+  .grid{
+    grid-template-columns: 1fr;
+  }
+  .main,.side{grid-column: span 12;}
+  .heroTitle{font-size: 28px;}
+}
+
+.card{
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 20px;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{
+  border-color: rgba(107,120,84, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(22,24,15,.08);
+}
+.cardTitle{
+  margin:0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cardTitle a{color:var(--ink);}
+.cardTitle a:hover{color:var(--olive-ink);}
+.cardMeta{
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.list{
+  margin: 0;
+  padding: 0;
+  display:grid;
+  gap: 16px;
+}
+
+.footer{
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.emphasis{color:var(--ink);}
+
+.floating-contact-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--night);
+  border-top: 3px solid var(--gold);
+  padding: 12px 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 -6px 24px rgba(22,24,15,0.18);
+}
+
+.floating-contact-bar a {
+  flex: 1;
+  max-width: 200px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.floating-contact-bar a:hover {
+  background: rgba(255,255,255,0.16);
+  transform: translateY(-2px);
+}
+
+.floating-contact-bar a.call-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.floating-contact-bar a.call-btn:hover {
+  background: var(--gold-2);
+}
+
+@media (max-width: 600px) {
+  .floating-contact-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .floating-contact-bar a {
+    padding: 10px 16px;
+    font-size: 14px;
+    max-width: none;
+  }
+}
+
+/* ── Jobber estimate form ──
+   The one form on the site: every estimate request goes straight into
+   Jobber. Jobber ships its own light styles; these hold the brand colours
+   and the 16px input floor that stops iOS zooming on focus, plus the
+   loading and failed states drawn by components/JobberForm.js. */
+.jobber-wrap input:not([type=submit]):not([type=button]),
+.jobber-wrap select,
+.jobber-wrap textarea {
+  font-size: 16px !important;
+  border-radius: 6px !important;
+}
+.jobber-wrap button,
+.jobber-wrap input[type=submit] {
+  background: var(--gold) !important; color: var(--ink) !important;
+  border: none !important; border-radius: 6px !important;
+  font-weight: 900 !important; font-size: 15px !important;
+  letter-spacing: 0.06em !important; text-transform: uppercase !important;
+  padding: 15px 28px !important; cursor: pointer;
+}
+.jf-state { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 28px 8px; font-size: 16px; color: var(--muted); }
+.jf-spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--line-2); border-top-color: var(--gold);
+  animation: jfspin .8s linear infinite;
+}
+@keyframes jfspin { to { transform: rotate(360deg); } }
+.jf-failed { flex-direction: column; text-align: center; gap: 8px; padding: 22px 8px 6px; }
+.jf-failed-title { font-size: 18px; font-weight: 800; color: var(--ink); }
+.jf-failed-body { font-size: 16px; color: var(--text); line-height: 1.7; max-width: 46ch; }
+.jf-failed-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+.jf-btn {
+  display: inline-block; padding: 13px 22px; border-radius: 6px;
+  border: 1.5px solid var(--ink); color: var(--ink) !important;
+  font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+}
+.jf-btn.primary { background: var(--gold); border-color: var(--gold); }
+
